@@ -1,7 +1,10 @@
-import {Image, StyleSheet, Text, TextInput, View} from "react-native";
+import {Image, StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
 
-export default function Pesquisa() {
+export default function Pesquisa({ pesquisa, setPesquisa }) {
+
+
     return (
+
         <View style={styles.view}>
             <View style={styles.viewTexto}>
                 <Text style={styles.titulo}>Encontre seu próximo livro</Text>
@@ -9,7 +12,7 @@ export default function Pesquisa() {
             </View>
             <View style={styles.inputView}>
                 <Image style={styles.icone} source={require('../assets/pesquisa.png')} />
-                <TextInput style={styles.input} placeholder={"Buscar livros"}/>
+                <TextInput style={styles.input} placeholder={"Buscar livros"} value={pesquisa} onChangeText={setPesquisa}/>
 
             </View>
         </View>
@@ -27,12 +30,12 @@ const styles = StyleSheet.create({
     },
 
     titulo: {
-        fontSize: 29,
+        fontSize: 22,
         fontWeight: 700,
     },
 
     subtitulo: {
-        fontSize: 17,
+        fontSize: 15,
         fontWeight: 300,
         color: "#878787"
 
@@ -51,6 +54,7 @@ const styles = StyleSheet.create({
 
     input: {
         fontSize: 15,
+        width: "80%",
     },
 
     icone: {

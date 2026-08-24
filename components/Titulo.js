@@ -1,6 +1,7 @@
 import {StyleSheet, Text, View} from "react-native";
 
 export default function Titulo() {
+
     return (
         <View style={styles.view}>
             <Text style={styles.titulo}>SENAI</Text>

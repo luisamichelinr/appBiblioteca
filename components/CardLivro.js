@@ -6,7 +6,7 @@ export default function CardLivro({ livro }) {
             <Image style={styles.imagemLivro} source={{uri: livro.imagem}} />
             <Text style={styles.tituloLivro}>{livro.titulo}</Text>
             <Text style={styles.descricaoLivro}>{livro.autor}</Text>
-            <Text style={styles.preco}>R$ xx,xx</Text>
+            <Text style={styles.preco}>R$ 35,99</Text>
             <TouchableOpacity style={styles.botao}>
                 <Text style={styles.textoBotao}>Ver detalhes</Text>
             </TouchableOpacity>
@@ -17,11 +17,8 @@ export default function CardLivro({ livro }) {
 const styles = StyleSheet.create({
     card: {
         padding: 10,
-        width: '45%',
+        width: '47%',
         gap: 5,
-        borderWidth: 1,
-        borderColor: '#000',
-        borderRadius: 15,
         justifyContent: "space-around",
         marginBottom: 20,
     },
@@ -49,15 +46,16 @@ const styles = StyleSheet.create({
     },
 
     botao: {
-        padding: 10,
+        marginTop: 10,
+        padding: 5,
         borderWidth: 2,
         borderColor: '#002aff',
-        borderRadius: 20,
+        borderRadius: 10,
         alignItems: 'center',
     },
 
     textoBotao: {
-        fontSize: 12,
+        fontSize: 14,
         fontWeight: "bold",
         color: "#002aff",
     }
