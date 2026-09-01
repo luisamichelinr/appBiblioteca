@@ -6,8 +6,11 @@ import Titulo from "../components/Titulo";
 import Pesquisa from "../components/Pesquisa";
 import {buscarCategorias} from "../services/categoria/buscarCategorias";
 import BotaoCategoria from "../components/BotaoCategoria";
+import Botao from "../components/Botao";
+import {realizarLogin} from "../services/usuarios/realizarLogin";
+import Header from "../components/Header";
 
-export default function Home() {
+export default function Home({navigation}) {
 
     const [livros, setLivros] = useState([])
     const [categorias, setCategorias] = useState([])
@@ -24,13 +27,7 @@ export default function Home() {
 
     return (
         <ScrollView style={styles.container}>
-            <View style={styles.header}>
-                <Titulo/>
-                <TouchableOpacity>
-                    <Image style={styles.notificacao} source={require("../assets/notificacao.png")} />
-                </TouchableOpacity>
-
-            </View>
+            <Header />
 
             <View>
                 <Pesquisa pesquisa={pesquisa} setPesquisa={setPesquisa} />
@@ -54,7 +51,7 @@ export default function Home() {
                 <View style={styles.livros}>
                     {livros && livros.length > 0 ? (
                         livros.map((livro) => (
-                            <CardLivro livro={livro} />
+                            <CardLivro livro={livro} navigation={navigation} />
                         ))
                     ) : (
                         <View style={styles.semLivros}>
@@ -66,6 +63,7 @@ export default function Home() {
                 </View>
 
             </View>
+
 
         </ScrollView>
     )
@@ -92,18 +90,6 @@ const styles = StyleSheet.create({
     imagem: {
         width: '100%',
         height: 100,
-    },
-
-    header: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        paddingRight: 10
-    },
-
-    notificacao: {
-        width: 30,
-        height: 30,
     },
 
     viewLivros: {

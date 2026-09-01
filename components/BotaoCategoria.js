@@ -5,7 +5,7 @@ export default function BotaoCategoria({ categoria, setLivros }) {
     return (
         <TouchableOpacity style={styles.botao} onPress={function (){
             buscarLivrosCategoria(setLivros, categoria);
-        }}>
+        }} key={categoria}>
             <Text style={styles.texto}>{categoria}</Text>
         </TouchableOpacity>
     )

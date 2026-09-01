@@ -1,6 +1,6 @@
 import {Image, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 
-export default function CardLivro({ livro }) {
+export default function CardLivro({ livro, navigation }) {
     return (
         <View style={styles.card} key={livro.id}>
             <Image style={styles.imagemLivro} source={{uri: livro.imagem}} />
@@ -8,7 +8,7 @@ export default function CardLivro({ livro }) {
             <Text style={styles.descricaoLivro}>{livro.autor}</Text>
             <Text style={styles.preco}>R$ 35,99</Text>
             <TouchableOpacity style={styles.botao}>
-                <Text style={styles.textoBotao}>Ver detalhes</Text>
+                <Text style={styles.textoBotao} onPress={() => navigation.navigate("Detalhes", {id: livro.id})}>Ver detalhes</Text>
             </TouchableOpacity>
         </View>
     )
