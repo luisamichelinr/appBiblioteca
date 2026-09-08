@@ -1,7 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export async function cadastrarUsuario(nome, email, senha, navigation, setMensagem) {
-    console.log("entrei " + email)
     var resultado = await fetch("https://apps-api-livros.ucxocw.easypanel.host/usuarios", {
         method: "POST",
         headers: {

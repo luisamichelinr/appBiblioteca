@@ -30,7 +30,7 @@ export default function CadastroUsuario({navigation}) {
                 {mensagem ? <Mensagem mensagem={mensagem} /> : null}
                 <Text style={styles.titulo}>Cadastre um novo usuário</Text>
                 <View style={styles.formulario}>
-                    <Input label={"Nome"} placeholder={"Nome do Sobrenome"} value={nome} onChange={setNome} />
+                    <Input label={"Nome:"} placeholder={"Nome do Sobrenome"} value={nome} onChange={setNome} />
                     <Input label={"E-mail:"} placeholder={"exemplo@email.com"} value={email} onChange={setEmail} />
                     <Input label={"Senha:"} placeholder={"********"} value={senha} onChange={setSenha} />
 

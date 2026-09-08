@@ -68,7 +68,7 @@ export default function Login({navigation}) {
                         <View style={styles.inputs}>
                             <Input label={"E-mail:"} placeholder={"exemplo@email.com"} value={email} onChange={setEmail} />
                             <Input label={"Senha:"} placeholder={"********"} value={senha} onChange={setSenha}/>
-
+                            <Text>Não tem uma conta? Cadastre-se</Text>
 
                         </View>
                         <Botao texto={"Entrar"} acao={entrar} />

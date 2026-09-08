@@ -1,14 +1,25 @@
 import {Image, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {apagarLivro} from "../services/livros/apagarLivro";
+import {apagarUsuario} from "../services/usuarios/apagarUsuario";
 
 export default function CardUsuario({ usuario, navigation }) {
     return (
         <View style={styles.card} key={usuario.id}>
-            <Image style={styles.imagem} source={require("../assets/perfil.png")} />
-            <Text style={styles.nome}>{usuario.nome}</Text>
-            <Text style={styles.email}>{usuario.email}</Text>
-            <TouchableOpacity style={styles.botao}>
-                <Text style={styles.textoBotao}>Ver detalhes</Text>
-            </TouchableOpacity>
+            <View style={styles.info}>
+                <Image style={styles.imagemPerfil} source={require("../assets/perfil.png")} />
+                <View>
+                    <Text style={styles.nome}>{usuario.nome}</Text>
+                    <Text style={styles.email}>{usuario.email}</Text>
+                </View>
+            </View>
+            <View style={styles.botoes}>
+                <TouchableOpacity style={styles.botao} onPress={() => navigation.navigate("EdicaoUsuario", {id: usuario.id})}>
+                    <Image source={require("../assets/editar.png")} style={styles.imagem} />
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.botao} onPress={() => apagarUsuario(navigation, usuario.id)}>
+                    <Image source={require("../assets/apagar.png")} style={styles.imagem} />
+                </TouchableOpacity>
+            </View>
         </View>
     )
 }
@@ -16,10 +27,11 @@ export default function CardUsuario({ usuario, navigation }) {
 const styles = StyleSheet.create({
     card: {
         padding: 10,
-        width: '47%',
-        gap: 5,
-        justifyContent: "space-around",
+        width: '90%',
+        justifyContent: "space-between",
         marginBottom: 20,
+        flexDirection: "row",
+        alignItems: "center",
     },
 
     nome: {
@@ -32,25 +44,32 @@ const styles = StyleSheet.create({
         fontStyle: "italic",
     },
 
-    imagem: {
-        width: "100%",
-        height: 300,
+    imagemPerfil: {
+        height: 50,
+        width: 50,
         borderRadius: 10,
     },
 
 
     botao: {
-        marginTop: 10,
-        padding: 5,
-        borderWidth: 2,
-        borderColor: '#002aff',
-        borderRadius: 10,
-        alignItems: 'center',
+        padding: 7,
+        borderRadius: 20,
+        backgroundColor: '#002aff',
     },
 
-    textoBotao: {
-        fontSize: 14,
-        fontWeight: "bold",
-        color: "#002aff",
+    imagem: {
+        width: 25,
+        height: 25,
+    },
+
+    botoes: {
+        flexDirection: "row",
+        gap: 10
+    },
+
+    info: {
+        flexDirection: "row",
+        gap: 20,
+        alignItems: "center",
     }
 })

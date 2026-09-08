@@ -9,6 +9,7 @@ import BotaoCategoria from "../components/BotaoCategoria";
 import Botao from "../components/Botao";
 import {realizarLogin} from "../services/usuarios/realizarLogin";
 import Header from "../components/Header";
+import {useIsFocused} from "@react-navigation/native";
 
 export default function Home({navigation}) {
 
@@ -16,14 +17,17 @@ export default function Home({navigation}) {
     const [categorias, setCategorias] = useState([])
     const [pesquisa, setPesquisa] = useState('')
 
+    const isFocused = useIsFocused();
 
     useEffect(() => {
-        buscarCategorias(setCategorias)
+        buscarCategorias(setCategorias);
     }, []);
 
     useEffect(() => {
-        buscarLivros(setLivros, pesquisa);
-    }, [pesquisa]);
+        if (isFocused) {
+            buscarLivros(setLivros, pesquisa);
+        }
+    }, [pesquisa, isFocused]);
 
     return (
         <ScrollView style={styles.container}>

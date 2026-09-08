@@ -13,26 +13,27 @@ import {buscarUsuarios} from "../services/usuarios/buscarUsuarios";
 import {getToken} from "../services/usuarios/usuarioStorage";
 import {getBiometria} from "../services/usuarios/getBiometria";
 import CardUsuario from "../components/CardUsuario";
+import {useIsFocused} from "@react-navigation/native";
 
 export default function Usuarios({navigation}) {
-    const [user, setUsuarios] = useState([]);
+    const [user, setUser] = useState([]);
+
+    const isFocused = useIsFocused();
 
 
     useEffect(() => {
-        navigation.addListener("focus", async () => {
-            await buscarUsuarios(setUsuarios)
+        if (isFocused) {
+            buscarUsuarios(setUser);
+        }
+    }, [isFocused]);
 
-            if (usuarios.length > 0) {
-                console.log(usuarios);
-            }
-
-        })
-    }, [navigation]);
 
 
     return (
         <ScrollView style={styles.container}>
             <Header/>
+
+            <Text style={styles.titulo}>Usuários cadastrados</Text>
 
             <View style={styles.usuarios}>
                 {user && user.length > 0 ? (
@@ -83,5 +84,11 @@ const styles = StyleSheet.create({
     semUsuariosTexto: {
         fontSize: 15,
         fontStyle: "italic",
+    },
+
+    titulo: {
+        fontSize: 22,
+        fontWeight: 700,
+        padding: 20,
     },
 })

@@ -9,6 +9,7 @@ import BotaoCategoria from "../components/BotaoCategoria";
 import {buscarLivro} from "../services/livros/buscarLivro";
 import Header from "../components/Header";
 import Botao from "../components/Botao";
+import {apagarLivro} from "../services/livros/apagarLivro";
 
 export default function DetalheLivro({ navigation, route }) {
     const [livro, setLivro] = useState({});
@@ -36,8 +37,12 @@ export default function DetalheLivro({ navigation, route }) {
                 <View style={styles.texto}>
                     <View style={styles.icones}>
                         <Text style={styles.titulo}>{livro.titulo}</Text>
-                        <Botao texto={"✏"} cor={"transparente"} />
-                        <Botao texto={"🗑"} cor={"transparente"} />
+                        <TouchableOpacity style={styles.botao} onPress={() => navigation.navigate("EdicaoLivro", {id: livro.id})}>
+                            <Image source={require("../assets/editar.png")} style={styles.imagem} />
+                        </TouchableOpacity>
+                        <TouchableOpacity style={styles.botao} onPress={() => apagarLivro(navigation, livro.id)}>
+                            <Image source={require("../assets/apagar.png")} style={styles.imagem} />
+                        </TouchableOpacity>
 
                     </View>
                     <Text style={styles.autor}>{livro.autor}</Text>
@@ -142,6 +147,17 @@ const styles = StyleSheet.create({
         transform: [{ scaleX: -1 }],
         width: 20,
         height: 20
+    },
+
+    botao: {
+        padding: 7,
+        borderRadius: 20,
+        backgroundColor: '#002aff',
+    },
+
+    imagem: {
+        width: 25,
+        height: 25,
     }
 
 })
